@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Samia 🎂</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to top,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:white;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    padding-top:120px;
+}
+
+.active{display:block;}
+
+h1{
+    font-size:2.5em;
+    animation:glow 2s infinite alternate;
+}
+
+p{
+    font-size:1.3em;
+    width:80%;
+    margin:auto;
+}
+
+button{
+    margin-top:40px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    background:white;
+    color:#ff4081;
+    cursor:pointer;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px white;}
+    to{text-shadow:0 0 25px gold;}
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    bottom:-100px;
+    font-size:30px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-120vh);}
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- 15 Pages -->
+<div class="page active">
+<h1>🎂 Happy Birthday Samia 🎂</h1>
+<p>Today is all about you 💖</p>
+<button onclick="next()">Next ➜</button>
+</div>
+
+<div class="page"><h1>🌸 Dear Samia</h1>
+<p>You are one of the most special souls in this world ✨</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>💖 Your Smile</h1>
+<p>Your smile can light up even the darkest day.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🎉 This Day</h1>
+<p>May this birthday bring unlimited happiness.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🎈 Balloons For You</h1>
+<p>Every balloon carries a wish just for you.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🌟 Shine Bright</h1>
+<p>Keep shining like the star you are.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🎂 Sweet Moments</h1>
+<p>May your life be as sweet as your birthday cake.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>💫 Dreams</h1>
+<p>May all your dreams come true this year.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🌹 Happiness</h1>
+<p>Endless joy and love surround you always.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🎶 Laughter</h1>
+<p>May your days be filled with laughter.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>💝 Special</h1>
+<p>You are truly one of a kind, Samia.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🌈 Colors</h1>
+<p>May your life be colorful and magical.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🔥 Celebration</h1>
+<p>Let’s light the sky for you!</p>
+<button onclick="launch()">Fireworks 🎆</button>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>💌 From My Heart</h1>
+<p>I wish you success, peace, and everything beautiful.</p>
+<button onclick="next()">Next ➜</button></div>
+
+<div class="page"><h1>🎊 Once Again...</h1>
+<p>Happy Birthday Samia 💖🎂🎉</p>
+<button onclick="launch()">Celebrate Again 🎇</button></div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let index=0;
+
+function next(){
+pages[index].classList.remove("active");
+index++;
+if(index<pages.length) pages[index].classList.add("active");
+}
+
+/* Balloons */
+setInterval(()=>{
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML="🎈";
+b.style.left=Math.random()*100+"vw";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),6000);
+},800);
+
+/* Real Fireworks */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function launch(){
+for(let i=0;i<80;i++){
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*5+2,
+life:100,
+color:`hsl(${Math.random()*360},100%,60%)`
+});
+}
+}
+
+function animate(){
+ctx.fillStyle="rgba(0,0,0,0.1)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.life--;
+ctx.fillStyle=p.color;
+ctx.beginPath();
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+ctx.fill();
+if(p.life<=0) particles.splice(i,1);
+});
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
